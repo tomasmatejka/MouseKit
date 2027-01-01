@@ -6,6 +6,10 @@
 
 <p align="center">A small macOS menu bar app that fixes the mouse and leaves the trackpad alone.</p>
 
+<p align="center">
+  <a href="https://github.com/tomasmatejka/MouseKit/actions/workflows/test.yml"><img src="https://github.com/tomasmatejka/MouseKit/actions/workflows/test.yml/badge.svg?branch=main" alt="Tests"></a>
+</p>
+
 MouseKit reverses and smooths the mouse wheel, turns off pointer acceleration, and adds mouse gestures and actions for the extra buttons.
 
 <p align="center">
@@ -101,7 +105,7 @@ MouseKit never connects to the internet and collects nothing. It reads mouse cli
 | `Sources/Settings.swift` | Stored settings and the Settings window |
 | `Sources/Artwork.swift` | The app icon, the menu bar icon and the pictures in Settings, all drawn in code |
 | `Sources/main.swift` | Event tap, pointer acceleration and the menu |
-| `Tests/main.swift` | Tests of `Core.swift`; `build.sh` runs them before every build |
+| `Tests/main.swift` | Tests of `Core.swift`; `build.sh` runs them before every build and GitHub after every push |
 | `Tools/main.swift` | Writes the app icon in all sizes |
 
 ## License

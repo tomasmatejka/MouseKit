@@ -1,0 +1,30 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Show versions
+        run: sw_vers && swift --version
+      - name: Run the tests and build the app
+        run: ./build.sh
+        env:
+          SIGN_IDENTITY: "-" # no certificate here: signed ad hoc, only to check that it builds
+      - name: Check the app bundle
+        run: |
+          codesign --verify --strict build/MouseKit.app
+          plutil -lint build/MouseKit.app/Contents/Info.plist
+          test -s build/MouseKit.app/Contents/Resources/AppIcon.icns
