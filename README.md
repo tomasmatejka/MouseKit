@@ -56,8 +56,8 @@ Gestures and buttons can also show an app's windows or the desktop, close a wind
 There is no ready-made download. Build the app on your Mac:
 
 ```bash
-git clone https://github.com/tomasmatejka/mousekit.git
-cd mousekit
+git clone https://github.com/tomasmatejka/MouseKit.git
+cd MouseKit
 ./make-certificate.sh   # once per Mac
 ./build.sh install
 open /Applications/MouseKit.app
